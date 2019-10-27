@@ -1,4 +1,30 @@
-# Log
+The `Unlink` object helps you create your own custom unlink method.
+
+Invoke it and chain the methods:
+```javascript
+new srm.Unlink()
+  .random()
+  .unlink()
+```
+Unless you know what you're doing, always end with `.unlink()`.
+
+## Summary <!-- omit in toc -->
+- [Log](#log)
+- [Then](#then)
+- [Random](#random)
+- [Zeroes](#zeroes)
+- [Ones](#ones)
+- [Byte](#byte)
+- [byteArray](#bytearray)
+- [forByte](#forbyte)
+- [RandomByte](#randombyte)
+- [Complementary](#complementary)
+- [Rename](#rename)
+- [Truncate](#truncate)
+- [Unlink](#unlink)
+- [Compile (Technical)](#compile-technical)
+
+## Log
 
 **`log ()`**
 
@@ -6,123 +32,163 @@
 - No arguments.
 - Used in `preview` standard.
 
-# Then
+## Then
 
 **`then (fun)`**
 
 - Your custom function to apply on the file.
-- `fun` [\<Function\>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function) :
+- `fun` [\<Function\>] :
   - `(file: string, fileSize: number, uuid: string) => Promise<{ file: string, fileSize: number }>`
 
+<details>
+<summary>Example</summary>
+
 ```javascript
-// TODO: example
+new srm.Unlink()
+  .then(function (file, fileSize) {
+    return new Promise((resolve, reject) => {
+      if (file === 'test.js')
+        reject(new Error())
+      else
+        resolve({ file, fileSize })
+    })
+  })
+  .unlink()
 ```
 
-# Random
+</details>
+
+## Random
 
 **`random (passes)`**
 
 - Write cryptographically strong pseudo-random data.
-- `passes` [\<Number\>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#Number_type) :
+- `passes` [\<number\>] :
   - the number of times the function is executed.
   - Default: `1`
 
-# Zeroes
+## Zeroes
 
 **`zeroes (passes)`**
 
 - Write zeroes on the whole file.
-- `passes` [\<Number\>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#Number_type) :
+- `passes` [\<number\>] :
   - the number of times the function is executed.
   - Default: `1`
 
-# Ones
+## Ones
 
 **`ones (passes)`**
 
 - Write ones on the whole file.
-- `passes` [\<Number\>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#Number_type) :
+- `passes` [\<number\>] :
   - the number of times the function is executed.
   - Default: `1`
 
 
-# Byte
+## Byte
 
 **`byte (data, passes)`**
 
 - Write one byte on the whole file.
-- `data` [\<Number\>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#Number_type) :
+- `data` [\<number\>] :
   - A byte: must be between `0x00` and `0xFF` (Hexadecimal)
-- `passes` [\<Number\>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#Number_type) :
+- `passes` [\<number\>] :
   - the number of times the function is executed.
   - Default: `1`
 
+<details>
+<summary>Example</summary>
+
 ```javascript
-// TODO: example
+new Unlink()
+  .byte(0x55)
+  .unlink()
 ```
 
-# byteArray
+</details>
+
+
+## byteArray
 
 **`byteArray (dataArray: number[], passes: number = 1)`**
 
 - Write an array of bytes on the whole file.
-- `dataArray` [Array\<number\>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#Number_type) :
+- `dataArray` [Array\<number\>] :
   - The array containing the bytes.
-- `passes` [\<Number\>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#Number_type) :
+- `passes` [\<number\>] :
   - the number of times the function is executed.
   - Default: `1`
 
+<details>
+<summary>Example</summary>
+
 ```javascript
-// TODO: example
+new Unlink()
+  .byteArray([0x92, 0x49, 0x24])
+  .unlink()
 ```
 
-# forByte
+</details>
+
+## forByte
 
 **`forByte (options)`**
 
 - A `for` loop, write the value of the variable at each iteration.
-- `options` [\<Object\>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object) :
-  - `init` [\<Number\>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#Number_type) : initialize the counter variable.
-  - `condition` [\<Function\>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function) : An expression to be evaluated before each loop iteration.
-    - `(i: number) => Boolean`
-  - `increment` [\<Function\>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function) : The increment of the counter variable after each loop iteration.
+- `options` [\<Object\>] :
+  - `init` [\<number\>] : initialize the counter variable.
+  - `condition` [\<Function\>] : An expression to be evaluated before each loop iteration.
+    - `(i: number) => boolean`
+  - `increment` [\<Function\>] : The increment of the counter variable after each loop iteration.
     - `(i: number) => number`
 
+<details>
+<summary>Example</summary>
+
 ```javascript
-// TODO: example
+new Unlink()
+  .forByte({
+    init: 0x00,
+    condition: i => i < 0xFF,
+    increment: i => i + 0x11
+  })
+  .unlink()
 ```
 
-# RandomByte
+</details>
+
+## RandomByte
 
 **`random (passes)`**
 
 - Write one cryptographically strong pseudo-random byte on the whole file.
-- `passes` [\<Number\>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#Number_type) :
+- `passes` [\<number\>] :
   - the number of times the function is executed.
   - Default: `1`
 
-# Complementary
+## Complementary
 
 **`complementary ()`**
 
 - Write the binary complement of the file.
 - No arguments.
 
-# Complementary
+## Rename
 
 **`rename ()`**
 
 - Rename the file to a random string of length `12`.
 - No arguments.
 - 
-# Truncate
+## Truncate
 
 **`truncate ()`**
 
 - Truncate to between 25% and 75% of the file size.
 - No arguments.
 
-# Unlink
+## Unlink
 
 **`unlink ()`**
 
@@ -130,10 +196,21 @@
 - Required, invalid standard if omitted.
 - No arguments.
 
-# Compile (Technical)
+## Compile (Technical)
 
 **`compile`**
 
 - Use this if you want to compile the standard without unlink.
 - Useful for preview and testing uses.
 - Used in `unlink()`.
+
+
+[\<Object\>]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object
+[\<Function\>]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function
+[\<Error\>]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error
+[\<string\>]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#String_type
+[\<number\>]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#Number_type
+[\<boolean\>]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#Boolean_type
+[glob pattern]: https://www.npmjs.com/package/glob#glob-primer
+
+[Array\<number\>]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#Number_type
