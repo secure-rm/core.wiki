@@ -13,7 +13,7 @@ Unless you know what you're doing, always end with `.rmDir()`.
 - [Then](#then)
 - [Rename *(experimental)*](#rename-experimental)
 - [RmDir](#rmdir)
-- [Compile (Technical)](#compile-technical)
+- [Compile *(Technical)*](#compile-technical)
 
 ## Log
 
@@ -64,7 +64,7 @@ new srm.Unlink()
 - Required, invalid standard if omitted.
 - No arguments.
 
-## Compile (Technical)
+## Compile *(Technical)*
 
 **`compile`**
 
