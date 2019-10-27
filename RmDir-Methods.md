@@ -11,9 +11,9 @@ Unless you know what you're doing, always end with `.rmDir()`.
 ## Summary <!-- omit in toc -->
 - [Log](#log)
 - [Then](#then)
-- [Rename *(experimental)*](#rename-experimental)
+- [Rename *(Experimental)*](#rename-experimental)
 - [RmDir](#rmdir)
-- [Compile (Technical)](#compile-technical)
+- [Compile *(Technical)*](#compile-technical)
 
 ## Log
 
@@ -49,7 +49,7 @@ new srm.Unlink()
 
 </details>
 
-## Rename *(experimental)*
+## Rename *(Experimental)*
 
 **`rename ()`**
 
@@ -64,7 +64,7 @@ new srm.Unlink()
 - Required, invalid standard if omitted.
 - No arguments.
 
-## Compile (Technical)
+## Compile *(Technical)*
 
 **`compile`**
 
