@@ -336,3 +336,5 @@ Find the one that meets your needs.
 }
 ```
 -->
+
+**Note**: Node ensures that the file is correctly written, checking the writing in these algorithms is unnecessary. (Report this if I'm wrong)

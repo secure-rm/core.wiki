@@ -206,11 +206,11 @@ new Unlink()
 
 
 [\<Object\>]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object
+[\<Class\>]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/class
 [\<Function\>]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function
 [\<Error\>]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error
 [\<string\>]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#String_type
 [\<number\>]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#Number_type
 [\<boolean\>]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#Boolean_type
-[glob pattern]: https://www.npmjs.com/package/glob#glob-primer
 
 [Array\<number\>]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures#Number_type
